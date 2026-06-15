@@ -1,7 +1,10 @@
+import React from 'react'
+import Avto from '../components/Avto'
+
 const Error404 = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-white">
-      <h1 className="text-4xl font-bold text-gray-900">404 Error Page - Sohiba</h1>
+    <div>
+      <Avto/>
     </div>
   )
 }
