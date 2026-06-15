@@ -1,9 +1,91 @@
+import { Link } from "react-router-dom";
+const services = [
+  {
+    title: "Кузовной ремонт",
+    text: "Современное оборудование позволяет осуществлять кузовной ремонт любой сложности. Работаем только с качественными материалами от проверенных поставщиков.",
+  },
+  {
+    title: "Слесарный ремонт",
+    text: "Выполняем как текущий, так и капитальный слесарный ремонт, в том числе обслуживание силовой установки.",
+  },
+  {
+    title: "Шиномонтаж",
+    text: "Своевременная замена резины необходима для безаварийной езды. Ориентируемся на пробег, состояние резины и время года.",
+  },
+  {
+    title: "Диагностика",
+    text: "Качественная диагностика позволяет выявить не только имеющиеся проблемы, но и предупредить возможные, поэтому процедура проводится в плановом порядке.",
+  },
+  {
+    title: "Замена масла",
+    text: "Это необходимая процедура, значительно увеличивающая ресурс двигателя, а также позволяющая минимизировать негативные последствия использования некачественного топлива.",
+  },
+  {
+    title: "Техническое обслуживание",
+    text: "Это обеспечивают бесперебойную работу основных узлов и агрегатов ТС.",
+  },
+  {
+    title: "Сход-развал",
+    text: "Процедура обеспечивает устойчивость автомобиля на дороге. Проводится планово или в связи с нарушениями управляемости.",
+  },
+  {
+    title: "Подбор запчастей",
+    text: "Надёжность автомобиля напрямую зависит от качества запчастей. Услуга позволяет подобрать качественную деталь, подходящую к конкретному автомобилю.",
+  },
+  {
+    title: "Продление страховых полисов",
+    text: "Мы подберём честную компанию, предлагающую страховку по адекватным ценам. Это позволит избежать попадания в мошеннические схемы.",
+  },
+];
+
 const ServiceCenter = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cyan-50 to-white">
-      <h1 className="text-4xl font-bold text-gray-900">Service Center Page - Asadbek</h1>
-    </div>
-  )
-}
+    <section className=" min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-2 py-6 lg:py-8">
+        {/* Breadcrumb */}
+        <p className="mb-2">
+          <Link to="/" className="text-sm text-gray-400">Главная</Link> <span className="text-gray-300">/ Техцентр</span>
+        </p>
 
-export default ServiceCenter
+        {/* Title */}
+        <h1 className="text-4xl sm:text-6xl font-bold text-gray-900 mb-8 sm:mb-10">
+          Техцентр
+        </h1>
+
+        {/* Divider */}
+        <div className="border-t border-[#e1e1e1] mb-10 sm:mb-12" />
+
+        {/* Intro */}
+        <div className="max-w-[760px] mb-16">
+          <p className="text-[18px] leading-[1.7] text-[#3b3b3b]">
+            Специалисты нашего автосервиса имеют огромный опыт в обслуживании
+            автомобилей разных производителей, новых и с пробегом, поэтому в
+            короткие сроки способны обнаружить и исправить любую поломку. Все
+            работы проводятся в соответствии с рекомендациями производителя.
+          </p>
+        </div>
+
+        {/* Services */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-y-14 gap-x-16">
+          {services.map((service, index) => (
+            <div key={index}>
+              <div className="flex items-start gap-4 mb-5">
+                <div className="w-7 h-[6px] bg-[#b7241a] mt-4 shrink-0" />
+
+                <h3 className="text-[24px] leading-tight font-bold text-[#2f2f2f]">
+                  {service.title}
+                </h3>
+              </div>
+
+              <p className="text-[16px] leading-[1.8] text-[#7a7a7a]">
+                {service.text}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ServiceCenter;
